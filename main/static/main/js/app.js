@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const reset = () => {
             stop();
             if (!prefersReducedMotion && !document.hidden) {
-                timer = window.setInterval(() => show(index + 1), 4000);
+                timer = window.setInterval(() => show(index + 1), 3000);
             }
         };
 

@@ -263,12 +263,12 @@ class ApplicationForm(StyledFormMixin, forms.ModelForm):
     title = forms.ChoiceField(
         label="Направление",
         choices=(),
-        widget=forms.RadioSelect(),
+        widget=forms.Select(),
     )
     start_at = forms.DateField(
         label="Старт потока",
-        input_formats=["%Y-%m-%d", "%d.%m.%Y"],
-        widget=forms.DateInput(attrs={"type": "date"}),
+        input_formats=["%d.%m.%Y", "%Y-%m-%d"],
+        widget=forms.TextInput(attrs={"placeholder": "ДД.ММ.ГГГГ"}),
         help_text="Выберите удобную дату запуска обучения.",
         error_messages={"invalid": "Введите дату в формате ДД.ММ.ГГГГ."},
     )
