@@ -1,18 +1,18 @@
 {% extends 'main/base.html' %}
 {% load static %}
 
-{% block title %}Главная | Корочки.есть{% endblock %}
+{% block title %}Главная | Учусь.РФ{% endblock %}
 {% block meta_description %}Оформите заявку на программу дополнительного образования, выберите старт потока и контролируйте статус обучения в личном кабинете.{% endblock %}
 {% block meta_keywords %}ДПО, запись на обучение, онлайн-курсы, цифровые программы, веб-дизайн, программирование, базы данных{% endblock %}
 {% block social_meta %}
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Корочки.есть — запись на программы ДПО">
+    <meta property="og:title" content="Учусь.РФ — запись на программы ДПО">
     <meta property="og:description" content="Выберите направление, отправьте заявку и отслеживайте движение по обучению в одном интерфейсе.">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'main/images/image05.jpg' %}">
     <meta property="og:locale" content="ru_RU">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Корочки.есть — запись на программы ДПО">
+    <meta name="twitter:title" content="Учусь.РФ — запись на программы ДПО">
     <meta name="twitter:description" content="Оформление заявок, отслеживание статусов и отзывы по завершённым курсам.">
     <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'main/images/image05.jpg' %}">
 {% endblock %}
