@@ -267,10 +267,10 @@ class ApplicationForm(StyledFormMixin, forms.ModelForm):
     )
     start_at = forms.DateField(
         label="Старт потока",
-        input_formats=["%d.%m.%Y", "%Y-%m-%d"],
-        widget=forms.TextInput(attrs={"placeholder": "ДД.ММ.ГГГГ"}),
+        input_formats=["%Y-%m-%d", "%d.%m.%Y"],
+        widget=forms.DateInput(attrs={"type": "date"}),
         help_text="Выберите удобную дату запуска обучения.",
-        error_messages={"invalid": "Введите дату в формате ДД.ММ.ГГГГ."},
+        error_messages={"invalid": "Введите корректную дату."},
     )
     payment_method = forms.ChoiceField(
         label="Формат оплаты",
