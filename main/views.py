@@ -247,13 +247,19 @@ class AdminPanelView(AdminRequiredMixin, ListView):
                 queryset = queryset.filter(status=status)
             if course:
                 queryset = queryset.filter(title=course)
+            
+            sort_by = self.filter_form.cleaned_data.get("sort_by")
+            if sort_by:
+                queryset = queryset.order_by(sort_by)
+            else:
+                queryset = queryset.order_by("-created_at")
+        else:
+            queryset = queryset.order_by("-created_at")
+            
         return queryset
 
     def get_queryset(self):
-        queryset = (
-            Applications.objects.select_related("author", "author__user", "reviews")
-            .order_by("-created_at")
-        )
+        queryset = Applications.objects.select_related("author", "author__user", "reviews")
         self.filter_form = self.get_filter_form()
         return self.apply_application_filters(queryset)
 

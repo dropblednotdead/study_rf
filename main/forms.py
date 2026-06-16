@@ -384,6 +384,20 @@ class AdminApplicationFilterForm(StyledFormMixin, forms.Form):
         choices=(),
         widget=forms.Select(),
     )
+    
+    SORT_CHOICES = [
+        ("-created_at", "Сначала новые"),
+        ("created_at", "Сначала старые"),
+        ("start_at", "Ближайшие курсы"),
+        ("-start_at", "Дальние курсы"),
+        ("author__surname", "По фамилии студента"),
+    ]
+    sort_by = forms.ChoiceField(
+        label="Сортировка",
+        required=False,
+        choices=SORT_CHOICES,
+        widget=forms.Select(),
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
