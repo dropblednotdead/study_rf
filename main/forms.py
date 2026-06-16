@@ -62,7 +62,7 @@ class RegistrationUserForm(StyledFormMixin, UserCreationForm):
         help_text="Используйте латиницу и цифры, не короче 6 символов.",
         widget=forms.TextInput(
             attrs={
-                "placeholder": "Например, studio24",
+                "placeholder": "Например, ivanov24",
                 "autocomplete": "username",
                 "id": "username",
             }
@@ -94,7 +94,7 @@ class RegistrationUserForm(StyledFormMixin, UserCreationForm):
         label="Электронная почта",
         widget=forms.EmailInput(
             attrs={
-                "placeholder": "hello@portfolio.ru",
+                "placeholder": "ivanov@yandex.ru",
                 "autocomplete": "email",
                 "id": "email",
             }
@@ -417,7 +417,7 @@ class AdminCourseForm(StyledFormMixin, forms.ModelForm):
         fields = ["title", "description", "sort_order", "is_active"]
         widgets = {
             "title": forms.TextInput(
-                attrs={"placeholder": "Например, Аналитика данных для начинающих"}
+                attrs={"placeholder": "Например, Охрана труда на предприятии"}
             ),
             "description": forms.Textarea(
                 attrs={
