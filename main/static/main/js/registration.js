@@ -13,9 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     fullName?.addEventListener("blur", () => validateFullName(fullName, "full_name_error"));
     username?.addEventListener("blur", () => {
-        const isFormatValid = validateLatinAndNumbers(username, "username_error");
-        const isLengthValid = checkUsernameLength(username.value);
-        if (isFormatValid && isLengthValid) {
+        const isValid = validateUsername(username, "username_error");
+        if (isValid) {
             checkUsernameUnique(username.value);
         }
     });
@@ -32,8 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", (event) => {
         const valid =
             validateFullName(fullName, "full_name_error") &
-            validateLatinAndNumbers(username, "username_error") &
-            checkUsernameLength(username?.value || "") &
+            validateUsername(username, "username_error") &
             validateEmail(email, "email_error") &
             validatePhone(phone, "phone_num_error") &
             validatePasswords();
@@ -71,10 +69,15 @@ function validateFullName(input, errorId) {
     return true;
 }
 
-function validateLatinAndNumbers(input, errorId) {
+function validateUsername(input, errorId) {
     const value = input?.value || "";
     if (value && !/^[a-zA-Z0-9]+$/.test(value)) {
         showError(errorId, "Логин должен содержать только латиницу и цифры.");
+        input?.classList.add("error");
+        return false;
+    }
+    if (value && value.length < 6) {
+        showError(errorId, "Логин должен быть не короче 6 символов.");
         input?.classList.add("error");
         return false;
     }
@@ -127,17 +130,7 @@ function validatePasswords() {
     return true;
 }
 
-function checkUsernameLength(username) {
-    if (username && username.length < 6) {
-        showError("username_error", "Логин должен быть не короче 6 символов.");
-        document.getElementById("username")?.classList.add("error");
-        return false;
-    }
 
-    clearError("username_error");
-    document.getElementById("username")?.classList.remove("error");
-    return true;
-}
 
 function checkUsernameUnique(username) {
     if (!username) {
